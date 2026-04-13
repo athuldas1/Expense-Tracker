@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Register | Expense Tracker{% endblock %}
+
+{% block content %}
+<div class="auth-wrap">
+  <div class="auth-grid">
+    <div class="auth-card">
+      <h1>Create Account</h1>
+      <p class="muted">Secure signup with security question</p>
+
+      {% if form.non_field_errors %}
+        <div class="nonfield-errors">{{ form.non_field_errors }}</div>
+      {% endif %}
+
+      <form method="post" class="form">
+        {% csrf_token %}
+        <label>Name</label>
+        {{ form.name }}
+        {% if form.name.errors %}<div class="field-errors">{{ form.name.errors }}</div>{% endif %}
+
+        <label>Email</label>
+        {{ form.email }}
+        {% if form.email.errors %}<div class="field-errors">{{ form.email.errors }}</div>{% endif %}
+
+        <label>Password</label>
+        <div class="password-wrap">{{ form.password }}<button class="password-toggle" type="button" data-toggle-password aria-label="Show password"><i class="bi bi-eye"></i></button></div>
+        {% if form.password.errors %}<div class="field-errors">{{ form.password.errors }}</div>{% endif %}
+
+        <label>Security Question</label>
+        {{ form.security_question }}
+        {% if form.security_question.errors %}<div class="field-errors">{{ form.security_question.errors }}</div>{% endif %}
+
+        <label>Security Answer</label>
+        <div class="password-wrap">{{ form.security_answer }}<button class="password-toggle" type="button" data-toggle-password aria-label="Show answer"><i class="bi bi-eye"></i></button></div>
+        {% if form.security_answer.errors %}<div class="field-errors">{{ form.security_answer.errors }}</div>{% endif %}
+
+        <button class="btn primary" type="submit"><i class="bi bi-person-plus"></i> Register</button>
+      </form>
+
+      <div class="auth-footer">
+        Already have account? <a href="{% url 'login' %}">Login</a>
+      </div>
+    </div>
+
+    <div class="auth-side" aria-hidden="true">
+      <div class="side-overlay"></div>
+      <div class="side-content">
+        <p class="side-title">Stay on budget</p>
+        <p class="side-sub">Visualize spending and download PDF reports anytime.</p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

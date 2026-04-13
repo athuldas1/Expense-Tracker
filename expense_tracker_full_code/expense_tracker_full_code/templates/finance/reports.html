@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}Reports | Expense Tracker{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h2>Reports</h2>
+    <p class="muted">Download PDF reports (ReportLab)</p>
+  </div>
+</div>
+
+<div class="grid three">
+  <div class="card">
+    <div class="card-title">Daily Report</div>
+    <p class="muted">Today’s income/expenses</p>
+    <a class="btn primary" href="{% url 'download_report' 'daily' %}">Download PDF</a>
+  </div>
+  <div class="card">
+    <div class="card-title">Weekly Report</div>
+    <p class="muted">This week’s summary</p>
+    <a class="btn primary" href="{% url 'download_report' 'weekly' %}">Download PDF</a>
+  </div>
+  <div class="card">
+    <div class="card-title">Monthly Report</div>
+    <p class="muted">This month’s summary</p>
+    <a class="btn primary" href="{% url 'download_report' 'monthly' %}">Download PDF</a>
+  </div>
+</div>
+{% endblock %}

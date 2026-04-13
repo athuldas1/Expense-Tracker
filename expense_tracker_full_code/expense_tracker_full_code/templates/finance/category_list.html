@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% load finance_extras %}
+{% block title %}Categories | Expense Tracker{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h2>Categories</h2>
+    <p class="muted">Add main categories and subcategories for Income and Expenses.</p>
+  </div>
+</div>
+
+<div class="grid two category-layout">
+  <div class="card">
+    <div class="card-title">{{ page_title|default:"Add Category / Subcategory" }}</div>
+    <form method="post" class="form">
+      {% csrf_token %}
+      {{ form.non_field_errors }}
+
+      <label>Type</label>
+      {{ form.category_type }}
+
+      <label>Name</label>
+      {{ form.name }}
+
+      <label>Parent Category <span class="muted">(optional)</span></label>
+      {{ form.parent }}
+
+      <button class="btn primary" type="submit">{{ submit_label|default:"Save Category" }}</button>
+      {% if editing %}<a class="btn ghost" href="{% url 'category_list' %}">Cancel</a>{% endif %}
+    </form>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Category Tree</div>
+    <div class="category-columns">
+      <div>
+        <h3 class="tree-head">Income</h3>
+        {% include 'finance/partials/category_tree.html' with nodes=income_tree show_empty=True %}
+      </div>
+      <div>
+        <h3 class="tree-head">Expenses</h3>
+        {% include 'finance/partials/category_tree.html' with nodes=expense_tree show_empty=True %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

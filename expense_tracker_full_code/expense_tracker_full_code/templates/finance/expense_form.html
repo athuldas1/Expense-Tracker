@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% load finance_extras %}
+{% block title %}{{ title }} | Expense Tracker{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h2>{{ title }}</h2>
+    <p class="muted">Choose a category or add a custom category</p>
+  </div>
+</div>
+
+<div class="card">
+  <form method="post" class="form">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    <label>Amount</label>{{ form.amount }}
+    <label>Date</label>{{ form.date }}
+    <label>Description</label>{{ form.description }}
+    <label>Category</label>{{ form.category }}
+    <div class="split">
+      <div>
+        <label>Custom Category</label><div class="suggestion-wrap">{{ form.custom_category }}</div>
+        <datalist id="category-suggestions">{% for cat in form.category.field.queryset %}<option value="{{ cat.name }}"></option>{% endfor %}</datalist>
+        <div class="hint">If you select category above, custom category can be empty.</div>
+      </div>
+    </div>
+    <button class="btn primary" type="submit">Save</button>
+    <a class="btn ghost" href="{% url 'expense_list' %}">Cancel</a>
+  </form>
+</div>
+{% endblock %}

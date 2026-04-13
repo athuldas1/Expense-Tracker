@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard | Expense Tracker{% endblock %}
+{% block content %}
+
+<div class="welcome-banner">
+  <div class="welcome-left">
+    <p class="welcome-title">Welcome back, {{ request.user.name }} 👋</p>
+    <p class="welcome-sub">Track your income, control expenses, and grow your savings with insights.</p>
+  </div>
+  <div class="welcome-chip"><span class="spark"></span> Today is {% now "D, d M Y" %}</div>
+</div>
+<div class="page-head">
+  <div>
+    <h2>Dashboard</h2>
+    <p class="muted">Daily / Weekly / Monthly analytics</p><div class="badge"><span class="dot"></span><span>Spending: {{ spend_pct }}%</span></div>
+    {% if warning %}<div class="warning">{{ warning }}</div>{% endif %}
+  </div>
+  <div class="kpi-row">
+    <div class="kpi">
+      <div class="kpi-label">Total Income</div>
+      <div class="kpi-value">₹ {{ total_income|floatformat:2 }}</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Total Expenses</div>
+      <div class="kpi-value">₹ {{ total_expense|floatformat:2 }}</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Balance</div>
+      <div class="kpi-value">₹ {{ balance|floatformat:2 }}</div>
+      <div class="kpi-sub">Spent: {{ spend_pct }}%</div><div class="progress" data-pct="{{ spend_pct }}"><div></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="grid">
+  <div class="card">
+    <div class="card-title">Analysis</div>
+    <div class="mini-grid">
+      <div class="mini">
+        <div class="mini-label">Daily</div>
+        <div class="mini-value">₹ {{ daily_exp|floatformat:2 }}</div>
+      </div>
+      <div class="mini">
+        <div class="mini-label">Weekly</div>
+        <div class="mini-value">₹ {{ weekly_exp|floatformat:2 }}</div>
+      </div>
+      <div class="mini">
+        <div class="mini-label">Monthly</div>
+        <div class="mini-value">₹ {{ monthly_exp|floatformat:2 }}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Category Wise (Pie)</div>
+    <canvas id="pieChart" height="200"></canvas>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Weekly Trend (Bar)</div>
+    <canvas id="barChart" height="180"></canvas>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Monthly Trend (Line)</div>
+    <canvas id="lineChart" height="180"></canvas>
+  </div>
+</div>
+
+<script>
+  const pieLabels = {{ pie_labels|safe }};
+  const pieValues = {{ pie_values|safe }};
+  const barLabels = {{ bar_labels|safe }};
+  const barValues = {{ bar_values|safe }};
+  const lineLabels = {{ line_labels|safe }};
+  const lineValues = {{ line_values|safe }};
+
+  new Chart(document.getElementById('pieChart'), {
+    type: 'pie',
+    data: { labels: pieLabels, datasets: [{ data: pieValues }] },
+    options: { responsive: true, animation: { duration: 800 } }
+  });
+
+  new Chart(document.getElementById('barChart'), {
+    type: 'bar',
+    data: { labels: barLabels, datasets: [{ label: 'Expenses', data: barValues }] },
+    options: { responsive: true, animation: { duration: 800 } }
+  });
+
+  new Chart(document.getElementById('lineChart'), {
+    type: 'line',
+    data: { labels: lineLabels, datasets: [{ label: 'Monthly Expenses', data: lineValues, tension: 0.35 }] },
+    options: { responsive: true, animation: { duration: 800 } }
+  });
+
+  // progress bars
+  document.querySelectorAll('.progress').forEach(p=>{
+    const pct = Math.max(0, Math.min(100, parseFloat(p.dataset.pct || "0")));
+    const bar = p.querySelector('div');
+    if (bar) bar.style.width = pct + "%";
+  });
+</script>
+{% endblock %}

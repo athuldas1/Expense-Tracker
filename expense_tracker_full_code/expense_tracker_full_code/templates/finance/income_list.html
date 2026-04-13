@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block title %}Income | Expense Tracker{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h2>Income</h2>
+    <p class="muted">Add and manage your income history</p>
+  </div>
+  <a class="btn primary" href="{% url 'income_add' %}">+ Add Income</a>
+</div>
+
+<div class="table-card">
+  <table class="table">
+    <thead>
+      <tr><th>Date</th><th>Amount</th><th>Source</th><th>Note</th><th></th></tr>
+    </thead>
+    <tbody>
+      {% for i in incomes %}
+      <tr>
+        <td>{{ i.date }}</td>
+        <td>₹ {{ i.amount }}</td>
+        <td>{{ i.source }}</td>
+        <td class="muted">{{ i.note|default:"-" }}</td>
+        <td class="actions">
+          <a class="btn small" href="{% url 'income_edit' i.id %}">Edit</a>
+          <a class="btn small danger" href="{% url 'income_delete' i.id %}">Delete</a>
+        </td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="5" class="muted">No income added yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

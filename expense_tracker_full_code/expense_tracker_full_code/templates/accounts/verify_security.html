@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Verify Security | Expense Tracker{% endblock %}
+
+{% block content %}
+<div class="auth-wrap">
+  <div class="auth-grid">
+    <div class="auth-card">
+      <h1>Security Verification</h1>
+      <p class="muted">Step 2: Answer your security question</p>
+
+      <div class="question">{{ question }}</div>
+
+      {% if form.non_field_errors %}
+        <div class="nonfield-errors">{{ form.non_field_errors }}</div>
+      {% endif %}
+
+      <form method="post" class="form">
+        {% csrf_token %}
+        <label>Answer</label>
+        <div class="password-wrap">{{ form.security_answer }}<button class="password-toggle" type="button" data-toggle-password aria-label="Show answer"><i class="bi bi-eye"></i></button></div>
+        {% if form.security_answer.errors %}<div class="field-errors">{{ form.security_answer.errors }}</div>{% endif %}
+
+        <button class="btn primary" type="submit"><i class="bi bi-shield-check"></i> Login</button>
+        <a class="btn ghost" href="{% url 'login' %}">Back</a>
+      </form>
+    </div>
+
+    <div class="auth-side" aria-hidden="true">
+      <div class="side-overlay"></div>
+      <div class="side-content">
+        <p class="side-title">Extra protection</p>
+        <p class="side-sub">Your security answer adds an extra layer of safety.</p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

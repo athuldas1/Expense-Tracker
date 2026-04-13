@@ -1,0 +1,20 @@
+{% load finance_extras %}
+{% if nodes %}
+<ul class="category-tree">
+  {% for node in nodes %}
+    <li>
+      <div class="tree-item">
+        <span class="tree-dot"></span>
+        <span class="tree-icon"><i class="bi {{ node.item.name|category_icon }}"></i></span>
+        <span>{{ node.item.name }}</span>
+        <a class="tree-action" href="{% url 'category_edit' node.item.id %}" title="Edit"><i class="bi bi-pencil-square"></i></a>
+      </div>
+      {% if node.children %}
+        {% include 'finance/partials/category_tree.html' with nodes=node.children %}
+      {% endif %}
+    </li>
+  {% endfor %}
+</ul>
+{% elif show_empty|default:True %}
+<p class="muted empty-tree">No categories yet.</p>
+{% endif %}

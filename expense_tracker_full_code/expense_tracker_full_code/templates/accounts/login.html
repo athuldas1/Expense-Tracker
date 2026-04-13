@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Login | Expense Tracker{% endblock %}
+
+{% block content %}
+<div class="auth-wrap">
+  <div class="auth-grid">
+    <div class="auth-card">
+      <h1>Welcome Back</h1>
+      <p class="muted">Step 1: Email + Password</p>
+
+      {% if form.non_field_errors %}
+        <div class="nonfield-errors">{{ form.non_field_errors }}</div>
+      {% endif %}
+
+      <form method="post" class="form">
+        {% csrf_token %}
+        <label>Email</label>
+        {{ form.email }}
+        {% if form.email.errors %}<div class="field-errors">{{ form.email.errors }}</div>{% endif %}
+
+        <label>Password</label>
+        <div class="password-wrap">{{ form.password }}<button class="password-toggle" type="button" data-toggle-password aria-label="Show password"><i class="bi bi-eye"></i></button></div>
+        {% if form.password.errors %}<div class="field-errors">{{ form.password.errors }}</div>{% endif %}
+
+        <button class="btn primary" type="submit"><i class="bi bi-arrow-right-circle"></i> Continue</button>
+      </form>
+
+      <div class="auth-footer">
+        New user? <a href="{% url 'register' %}">Create account</a>
+      </div>
+    </div>
+
+    <div class="auth-side" aria-hidden="true">
+      <div class="side-overlay"></div>
+      <div class="side-content">
+        <p class="side-title">Smart finance dashboard</p>
+        <p class="side-sub">Track income, expenses, and trends with charts.</p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
